@@ -1,6 +1,7 @@
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
+from .chroma import query_intent
 from .database import connect
 
 
@@ -9,6 +10,11 @@ def retrieve_policies(
     topics: tuple[str, ...] | None = None,
     top_k: int = 3,
 ) -> list[dict]:
+    intent = "returns" if topics and set(topics) <= {"returns", "refunds"} else "policy"
+    indexed_documents = query_intent(question, intent, top_k)
+    if indexed_documents:
+        return indexed_documents
+
     with connect() as connection:
         if topics:
             placeholders = ",".join("?" for _ in topics)

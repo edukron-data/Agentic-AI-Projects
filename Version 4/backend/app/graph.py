@@ -104,7 +104,7 @@ def _complete_response(
             "temperature": 0.2,
             "max_tokens": 250,
         },
-        timeout=30.0,
+        timeout=float(os.getenv("OPENAI_TIMEOUT_SECONDS", "7")),
     )
     response.raise_for_status()
     payload = response.json()

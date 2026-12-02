@@ -19,12 +19,17 @@ load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 from .agents import AGENT_MODULES
 from .graph import answer_question, answer_with_agent, stream_question
 from .auth_utils import verify_password
+from .chroma import has_index
 from .database import connect, get_table_counts, initialize_database
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     initialize_database()
+    if has_index():
+        from .embedding import embed_texts
+
+        embed_texts(["warm up vector retrieval"])
     yield
 
 

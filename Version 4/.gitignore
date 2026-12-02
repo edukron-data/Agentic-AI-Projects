@@ -1,6 +1,9 @@
 .env
 backend/.env
-backend/data/
+backend/data/*
+!backend/data/policies/
+backend/data/policies/*
+!backend/data/policies/README.md
 backend/**/__pycache__/
 backend/*.py[cod]
 frontend/node_modules/
